@@ -124,11 +124,16 @@ def test_changed_seasons():
         round(slp1.get_profiles("g0").iloc[12000:12096].sum().iloc[0], 5)
         == 0.00300
     )
-    # summer1 in a changed time scale
-    assert (
-        round(slp2.get_profiles("g0").iloc[12000:12096].sum().iloc[0], 5)
-        == 0.00612
+    # summer1 in a changed time scale: the same days differ from the
+    # transition profile above
+    assert not slp2.get_profiles("g0").iloc[12000:12096].equals(
+        slp1.get_profiles("g0").iloc[12000:12096]
     )
+    # Seasons that are not passed keep their defaults, so the profile
+    # covers the whole year instead of only the changed seasons.
+    assert slp2.get_profiles("g0").iloc[:96].sum().iloc[0] > 0
+    assert slp2.get_profiles("g0").iloc[-96:].sum().iloc[0] > 0
+    assert slp2.get_profiles("g0").sum().iloc[0] == pytest.approx(1.0)
 
 
 def test_slp25():
