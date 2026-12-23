@@ -12,6 +12,9 @@ Bug fixes
 *   Implement default temperature limits for VDI 4655 calculation to make
     ``summer_temperature_limit`` and ``winter_temperature_limit`` optional
 *   Fix leap year handling in VDI 4655 profiles
+*   ``ElecSlp`` now updates the default seasons with the ``seasons``
+    argument instead of replacing them, as documented. Passing only the
+    changed seasons no longer leaves the rest of the year at zero.
 
 Other changes
 #############
