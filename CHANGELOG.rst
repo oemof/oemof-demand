@@ -12,6 +12,7 @@ Bug fixes
 *   Implement default temperature limits for VDI 4655 calculation to make
     ``summer_temperature_limit`` and ``winter_temperature_limit`` optional
 *   Fix leap year handling in VDI 4655 profiles
+*   Fix ``KeyError`` in BDEW heat profiles for temperatures below -20 °C
 
 Other changes
 #############
