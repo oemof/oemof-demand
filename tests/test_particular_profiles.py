@@ -298,3 +298,28 @@ def test_ww_only_sigmoid_parameters():
     assert (
         d != 0
     )  # Ensure d is not zero as it should be the only parameter used
+
+
+
+def test_ghd_sigmoid_parameters():
+    dt_index = pd.date_range(
+        datetime.datetime(2010, 1, 1, 0), periods=24 * 7, freq="1h"
+    )
+    normal = HeatBuilding(
+        df_index=dt_index,
+        temperature=pd.Series([15] * len(dt_index)),
+        annual_heat_demand=10000,
+        shlp_type="GHD",
+        wind_class=0,
+        building_class=0,
+    )
+    windy = HeatBuilding(
+        df_index=dt_index,
+        temperature=pd.Series([15] * len(dt_index)),
+        annual_heat_demand=10000,
+        shlp_type="GHD",
+        wind_class=1,
+        building_class=0,
+    )
+    assert np.isclose(normal.get_sigmoid_parameters()[0], 2.5792510)
+    assert np.isclose(windy.get_sigmoid_parameters()[0], 3.0084346)
