@@ -172,6 +172,29 @@ class TestVDI4655Profiles:
             == 0
         )
 
+    def test_zero_summer_heat_demand_shared_climate(self, example_houses):
+        """Test that the option does not affect other regions."""
+        climate = Climate().from_try_data(4)
+        summer_day = "2017-06-02"
+        column = ("MFH_1", "MFH", "Q_Heiz_TT")
+
+        summer_heat = []
+        for zero_summer_heat_demand in [False, True, False]:
+            region = Region(
+                2017,
+                climate,
+                houses=example_houses,
+                holidays=[],
+                resample_rule="1h",
+                zero_summer_heat_demand=zero_summer_heat_demand,
+            )
+            load_curves = region.get_load_curve_houses()
+            summer_heat.append(load_curves.loc[summer_day, column].sum())
+
+        assert summer_heat[0] > 0
+        assert summer_heat[1] == 0
+        assert summer_heat[2] == summer_heat[0]
+
     def test_energy_demand_zero_sum(self, example_houses):
         """Test handling of zero sum energy demands."""
         houses = example_houses.copy()
