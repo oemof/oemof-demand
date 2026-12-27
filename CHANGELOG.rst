@@ -12,6 +12,8 @@ Bug fixes
 *   Implement default temperature limits for VDI 4655 calculation to make
     ``summer_temperature_limit`` and ``winter_temperature_limit`` optional
 *   Fix leap year handling in VDI 4655 profiles
+*   Fix ``zero_summer_heat_demand`` of a VDI ``Region`` changing the ``Climate``
+    object, and with it all other regions using the same object
 
 Other changes
 #############
