@@ -194,7 +194,9 @@ class Region:
         climate.check_attributes()
         self.temperature = climate.temperature
         self.cloud_coverage = climate.cloud_coverage
-        self.energy_factors = climate.energy_factors
+        # Use a copy because `zero_summer_heat_demand` modifies the factors and
+        # the climate object can be shared between regions.
+        self.energy_factors = climate.energy_factors.copy()
 
         self.houses = []
         if houses is not None:
