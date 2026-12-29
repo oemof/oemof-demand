@@ -6,7 +6,7 @@
 |----------------------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
 | src/oemof/demand/\_\_init\_\_.py         |        4 |        0 |        0 |        0 |    100.00% |           |
 | src/oemof/demand/bdew/\_\_init\_\_.py    |        8 |        0 |        0 |        0 |    100.00% |           |
-| src/oemof/demand/bdew/\_profiles25.py    |       77 |        0 |        8 |        0 |    100.00% |           |
+| src/oemof/demand/bdew/\_profiles25.py    |       84 |        0 |       10 |        0 |    100.00% |           |
 | src/oemof/demand/bdew/elec\_slp.py       |       72 |        0 |        8 |        0 |    100.00% |           |
 | src/oemof/demand/bdew/heat\_building.py  |       86 |        6 |       12 |        4 |     87.76% |80, 132-135, 302, 313 |
 | src/oemof/demand/config.py               |       74 |        0 |       20 |        0 |    100.00% |           |
@@ -15,7 +15,7 @@
 | src/oemof/demand/vdi/\_\_init\_\_.py     |        5 |        0 |        0 |        0 |    100.00% |           |
 | src/oemof/demand/vdi/dwd\_try.py         |       29 |        0 |        6 |        0 |    100.00% |           |
 | src/oemof/demand/vdi/regions.py          |      190 |        0 |       48 |        0 |    100.00% |           |
-| **TOTAL**                                |  **602** |    **7** |  **118** |    **5** | **98.06%** |           |
+| **TOTAL**                                |  **609** |    **7** |  **120** |    **5** | **98.08%** |           |
 
 
 ## Setup coverage badge
