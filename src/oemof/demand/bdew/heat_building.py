@@ -206,7 +206,10 @@ class HeatBuilding:
 
         temperature_rounded = [ceil(i) for i in self.df["temperature_geo"]]
 
-        temperature_interval = [intervals[i] for i in temperature_rounded]
+        # The first interval has no lower limit.
+        temperature_interval = [
+            intervals[max(i, -20)] for i in temperature_rounded
+        ]
 
         return np.transpose(np.array(temperature_interval))
 
