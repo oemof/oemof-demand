@@ -12,7 +12,9 @@ Authors
 * Francesco Witte
 * Guido Plessmann
 * Hendrik Huyskens
+* Jan Rusak
 * Jann Launer
+* maoji-y
 * Patrik Schönfeldt
 * Pyosch
 * Steffen Wehkamp
