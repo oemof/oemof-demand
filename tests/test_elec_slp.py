@@ -124,11 +124,33 @@ def test_changed_seasons():
         round(slp1.get_profiles("g0").iloc[12000:12096].sum().iloc[0], 5)
         == 0.00300
     )
-    # summer1 in a changed time scale
-    assert (
-        round(slp2.get_profiles("g0").iloc[12000:12096].sum().iloc[0], 5)
-        == 0.00612
+    # summer1 in a changed time scale: the same days differ from the
+    # transition profile above
+    assert not slp2.get_profiles("g0").iloc[12000:12096].equals(
+        slp1.get_profiles("g0").iloc[12000:12096]
     )
+    # Seasons that are not passed keep their defaults, so the profile
+    # covers the whole year instead of only the changed seasons.
+    assert slp2.get_profiles("g0").iloc[:96].sum().iloc[0] > 0
+    assert slp2.get_profiles("g0").iloc[-96:].sum().iloc[0] > 0
+    assert slp2.get_profiles("g0").sum().iloc[0] == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize(
+    "seasons",
+    [
+        {"summer1": [4, 1, 9, 30]},
+        {
+            "summer1": [4, 1, 9, 30],
+            "winter1": [1, 1, 3, 31],
+            "winter2": [10, 1, 12, 31],
+        },
+    ],
+)
+def test_changed_season_wins_over_default(seasons):
+    g0 = bdew.ElecSlp(2010, seasons=seasons).slp_frame["g0"]
+    for day in ("2010-04-14", "2010-09-22"):  # Wednesdays
+        assert g0.loc[day].tolist() == g0.loc["2010-07-14"].tolist()
 
 
 def test_slp25():
