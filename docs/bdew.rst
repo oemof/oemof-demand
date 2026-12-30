@@ -60,7 +60,28 @@ Types of houses:
 
 Building class:
 
-The parameter ``building_class`` (German: Baualtersklasse) can assume values in the range 1-11.
+The parameter ``building_class`` (German: *Baualtersklasse*) selects the
+temperature-response parameters stored in ``shlp_sigmoid_factors.csv`` and
+``shlp_hour_factors.csv``:
+
+* **Non-residential profiles** (all ``shlp_type`` values except ``EFH`` and
+  ``MFH``): ``building_class`` must be ``0`` (the default).
+* **Residential profiles** (``EFH`` and ``MFH``): ``building_class`` must be
+  an integer from ``1`` to ``11``:
+
+  * **Classes 1 to 10** represent ten graduated residential building classes
+    ordered from ``1`` (steepest winter-to-summer ratio, corresponding to
+    older, less-insulated buildings) to ``10`` (flattest seasonal profile with
+    a higher relative summer/warm-water share, corresponding to newer,
+    better-insulated buildings). The bundled parameters vary smoothly across
+    classes ``1`` to ``10`` and do not map to an official table of
+    construction-year ranges (such as TABULA age bands).
+  * **Class 11** represents the average German residential building stock
+    (matching the nationwide BDEW average sigmoid profiles ``DE_HEF04`` for
+    ``EFH`` and ``DE_HMF04`` for ``MFH``) and can be used when the specific
+    building class is unknown. Numerically, its stored parameters equal the
+    arithmetic mean of classes ``3`` and ``4``; it is **not** a newer or
+    better-insulated class beyond class ``10``.
 
 Usage
 +++++

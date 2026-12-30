@@ -39,9 +39,14 @@ class HeatBuilding:
     annual_heat_demand : float
         annual heat demand of building in kWh
     building_class: int
-        class of building according to bdew classification:
-        possible numbers for EFH and MFH are: 1 - 11.
-        Possible numbers for non-residential buildings are: 0.
+        Class of building according to BDEW classification.
+        For non-residential buildings, this must be ``0`` (default).
+        For residential buildings (``EFH`` and ``MFH``), valid values are
+        integers ``1`` to ``11``: classes ``1`` to ``10`` are ten graduated
+        classes ordered from higher winter-to-summer demand ratio (less
+        insulated) to higher summer/warm-water share (better insulated), and
+        class ``11`` represents the average German residential building stock
+        (stored as the arithmetic mean of classes ``3`` and ``4``).
     shlp_type : string
         type of standardized heat load profile according to bdew
         possible types are:
@@ -73,10 +78,21 @@ class HeatBuilding:
         self.shlp_type = kwargs.get("shlp_type").upper()
         self.wind_class = kwargs.get("wind_class")
         self.building_class = kwargs.get("building_class", 0)
-        # raise error if building class is not 0 for non-residential buildings
-        if (self.shlp_type not in ["EFH", "MFH"]) and (
-            self.building_class != 0
+        if isinstance(self.building_class, bool) or not isinstance(
+            self.building_class, (int, np.integer)
         ):
+            raise ValueError(
+                "Building class must be an integer (1-11 for EFH/MFH, "
+                "0 for non-residential buildings)."
+            )
+        self.building_class = int(self.building_class)
+        if self.shlp_type in ["EFH", "MFH"]:
+            if not 1 <= self.building_class <= 11:
+                raise ValueError(
+                    "Building class must be between 1 and 11 for "
+                    "residential buildings (EFH, MFH)."
+                )
+        elif self.building_class != 0:
             raise ValueError(
                 "Building class must be 0 for non-residential buildings"
             )
