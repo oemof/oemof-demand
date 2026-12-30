@@ -28,6 +28,9 @@ Other changes
   ``holidays=[]`` to model a period without public holidays explicitly.
 * Stop using pandas API deprecated in pandas 3.1 (``DatetimeIndex.weekday``
   and ``inplace`` in ``drop``, ``rename``, ``set_index`` and ``sort_index``).
+* Document ``building_class`` semantics for residential (1-10 graduated
+  classes, 11 average building stock) and non-residential (0) BDEW heat
+  profiles, and validate ``building_class`` in ``HeatBuilding``.
 
 
 v0.2.2 (2025-04-09)

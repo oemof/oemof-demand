@@ -14,6 +14,7 @@ Authors
 * Hendrik Huyskens
 * Jan Rusak
 * Jann Launer
+* Junhao Chen
 * maoji-y
 * Patrik Schönfeldt
 * Pyosch
