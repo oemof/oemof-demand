@@ -136,6 +136,23 @@ def test_changed_seasons():
     assert slp2.get_profiles("g0").sum().iloc[0] == pytest.approx(1.0)
 
 
+@pytest.mark.parametrize(
+    "seasons",
+    [
+        {"summer1": [4, 1, 9, 30]},
+        {
+            "summer1": [4, 1, 9, 30],
+            "winter1": [1, 1, 3, 31],
+            "winter2": [10, 1, 12, 31],
+        },
+    ],
+)
+def test_changed_season_wins_over_default(seasons):
+    g0 = bdew.ElecSlp(2010, seasons=seasons).slp_frame["g0"]
+    for day in ("2010-04-14", "2010-09-22"):  # Wednesdays
+        assert g0.loc[day].tolist() == g0.loc["2010-07-14"].tolist()
+
+
 def test_slp25():
     holiday_dict = {
         datetime.date(2010, 1, 1): "New year",
