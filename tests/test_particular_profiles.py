@@ -300,7 +300,6 @@ def test_ww_only_sigmoid_parameters():
     )  # Ensure d is not zero as it should be the only parameter used
 
 
-
 def test_ghd_sigmoid_parameters():
     dt_index = pd.date_range(
         datetime.datetime(2010, 1, 1, 0), periods=24 * 7, freq="1h"
