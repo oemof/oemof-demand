@@ -17,6 +17,8 @@ Bug fixes
 *   Align coarse BDEW 2025 profiles to the supplied time index and average
     all quarter-hour values in the final interval.
 *   Fix ``KeyError`` in BDEW heat profiles for temperatures below -20 °C
+*   Fix hour factors of the BDEW heat profile GHD, which were one hour too early.
+    GHD heat profiles now shift to one hour later.
 
 Other changes
 #############
